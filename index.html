@@ -1,979 +1,344 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Disclosure for All: Accessible and Culturally Grounded AI Provenance — CHI 2027 workshop.">
-<title>Disclosure for All — CHI 2027 Workshop</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Disclosure for All</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
 <style>
-:root{
- --ink:#182421; --muted:#586761; --paper:#f7f7f1; --white:#fffefa;
- --green:#174f43; --mint:#cfe6d9; --lime:#d8ee76; --coral:#f18d70;
- --line:#d9dfd5; --serif: Georgia, "Times New Roman", serif;
- --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+/* Layout: single readable column; hero pairs the thesis with a provenance-manifest card; organizers in a wrapping grid */
+:root {
+  --bg: #F2F4F6;
+  --surface: #FFFFFF;
+  --fg: #14202B;
+  --muted: #4B5967;
+  --line: #CDD5DD;
+  --accent: #2F3BA6;
+  --accent-soft: #E3E6FA;
+  --tag: #9A4B00;
+  --tag-soft: #FBEBDD;
+  --display: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
-a{color:inherit}
-.skip{position:absolute;left:-999px;top:auto}
-.skip:focus{left:1rem;top:1rem;background:white;padding:.7rem;z-index:99}
-.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
-nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:.88rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-.brand span{color:var(--green)}
-.navlinks{display:flex;gap:1.4rem;align-items:center;font-size:.84rem}
-.navlinks a{text-decoration:none;color:var(--muted)}
-.navlinks a:hover{color:var(--green)}
-.navlinks .cta{background:var(--green);color:white;padding:.65rem 1rem;border-radius:3px}
-.menu{display:none;background:none;border:1px solid var(--line);padding:.5rem .7rem}
-.hero{padding:88px 0 76px;background:var(--green);color:#f8f8ee;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:470px;height:470px;border:1px solid #ffffff35;border-radius:50%;right:-70px;top:-155px;box-shadow:0 0 0 42px #ffffff0d,0 0 0 84px #ffffff0a}
-.kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700}
-.hero h1{font-family:var(--serif);font-size:clamp(3.2rem,7vw,6.5rem);line-height:.98;letter-spacing:-.055em;font-weight:500;max-width:900px;margin:24px 0}
-.hero h1 em{color:var(--lime);font-weight:400}
-.hero .sub{font-family:var(--serif);font-size:clamp(1.2rem,2.2vw,1.65rem);max-width:730px;color:#e0e9df}
-.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
-.pill{border:1px solid #ffffff65;border-radius:30px;padding:8px 14px;font-size:.8rem;color:#f0f4e9}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-block;padding:13px 19px;border-radius:3px;text-decoration:none;font-size:.88rem;font-weight:750}
-.btn.primary{background:var(--lime);color:var(--ink)}
-.btn.secondary{border:1px solid #ffffff85;color:white}
-.hero-note{font-size:.78rem;color:#c4d5ca;margin-top:18px}
-.intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;padding:86px 0}
-.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--green)}
-h2{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.55rem);line-height:1.05;font-weight:500;letter-spacing:-.035em;margin:.7rem 0 1.2rem}
-.intro p{font-size:1.12rem;color:#3d4b45;margin:0 0 1rem}
-.note{border-left:3px solid var(--coral);padding:2px 0 2px 18px;color:var(--muted);font-size:.9rem}
-.section{padding:82px 0;border-top:1px solid var(--line)}
-.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:36px}
-.section-head p{max-width:440px;color:var(--muted);margin:0}
-.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.theme{background:var(--white);border:1px solid var(--line);padding:28px;min-height:220px}
-.theme .num{font-family:var(--serif);font-size:2.7rem;color:var(--coral)}
-.theme h3{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.15;margin:.5rem 0}
-.theme p{color:var(--muted);margin:0;font-size:.94rem}
-.question-list{counter-reset:q;display:grid;grid-template-columns:repeat(2,1fr);gap:0 42px}
-.question{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:42px 1fr;gap:10px}
-.question b{font-family:var(--serif);font-size:1.5rem;color:var(--green);font-weight:400}
-.question p{margin:0;color:#405049}
-.band{background:#e8eee4;padding:76px 0}
-.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
-.band h2{max-width:540px}
-.band p{color:#46554e}
-.audience{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
-.audience span{border:1px solid #b6c5b8;border-radius:25px;padding:7px 12px;font-size:.82rem}
-.submit{background:var(--green);color:white;padding:30px}
-.submit h3{font-family:var(--serif);font-size:1.8rem;font-weight:500;margin:0 0 10px}
-.submit p{color:#d9e5dc;font-size:.9rem}
-.submit .btn{margin-top:12px}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:60px}
-.detail-list{list-style:none;padding:0;margin:0}
-.detail-list li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px}
-.detail-list strong{font-size:.9rem}
-.detail-list span{color:var(--muted);font-size:.88rem;text-align:right}
-.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.step{background:var(--white);border:1px solid var(--line);padding:22px}
-.step .time{color:var(--coral);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
-.step h3{font-family:var(--serif);font-size:1.35rem;font-weight:500;margin:.55rem 0}
-.step p{font-size:.9rem;color:var(--muted);margin:0}
-.access{background:#f0eee5}
-.access-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px}
-.access ul{padding-left:1.2rem;color:#405049}
-.organizers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.person{padding:18px;background:var(--white);border:1px solid var(--line)}
-.person h3{font-family:var(--serif);font-size:1.16rem;font-weight:500;margin:0 0 4px}
-.person p{font-size:.82rem;color:var(--muted);margin:0}
-.person a{display:inline-block;font-size:.78rem;color:var(--green);margin-top:8px;overflow-wrap:anywhere}
-.outcome{background:var(--lime);padding:58px 0}
-.outcome-inner{display:flex;justify-content:space-between;gap:40px;align-items:center}
-.outcome h2{max-width:620px;margin:0}
-.outcome p{max-width:420px;margin:0;color:#3f4b32}
-footer{background:#17231f;color:#e9eee7;padding:48px 0}
-footer .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-footer p{color:#b7c5bb;font-size:.82rem;max-width:550px}
-footer a{color:var(--lime)}
-.small{font-size:.76rem;color:#b7c5bb}
-@media(max-width:760px){
- .wrap{width:min(100% - 34px,620px)}
- nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:20px;z-index:5;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
- .navlinks.open{display:flex}.menu{display:block}
- .hero{padding:65px 0}.hero:after{right:-300px}
- .intro,.band-grid,.details,.access-grid{grid-template-columns:1fr;gap:28px;padding-top:58px;padding-bottom:58px}
- .section{padding:60px 0}.section-head{display:block}.section-head p{margin-top:15px}
- .theme-grid,.question-list{grid-template-columns:1fr}
- .timeline{grid-template-columns:1fr}
- .organizers{grid-template-columns:repeat(2,1fr)}
- .outcome-inner{display:block}.outcome p{margin-top:20px}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E151C; --surface: #16202A; --fg: #E6ECF1; --muted: #A5B2BE; --line: #2C3946;
+    --accent: #A4AEFF; --accent-soft: #1F2650; --tag: #F4B074; --tag-soft: #3A2615; color-scheme: dark;
+  }
 }
-@media(max-width:420px){.organizers{grid-template-columns:1fr}.hero h1{font-size:3.1rem}}
-
-.provenance-demo{background:#e8eee4;padding:76px 0}
-.demo-intro{max-width:720px;margin-bottom:30px}
-.demo-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
-.demo-media{position:relative;background:#17231f;border-radius:12px;overflow:hidden;min-height:370px}
-.demo-media img{width:100%;height:100%;min-height:370px;object-fit:cover;display:block}
-.demo-chip{position:absolute;left:18px;bottom:18px;background:#15251fdd;color:white;border:1px solid #ffffff8a;border-radius:30px;padding:9px 14px;font-size:.82rem}
-.cr-hotspot{position:absolute;right:20px;top:20px;border:2px solid white;background:#174f43;color:white;border-radius:50%;width:62px;height:62px;font-weight:850;font-size:1.12rem;cursor:pointer;box-shadow:0 0 0 6px #174f4350;transition:transform .18s,background .18s}
-.cr-hotspot:hover,.cr-hotspot:focus-visible{transform:scale(1.08);background:#286d5b;outline:3px solid #d8ee76;outline-offset:4px}
-.cr-hint{position:absolute;right:18px;top:92px;background:#174f43;color:white;padding:8px 12px;border-radius:5px;font-size:.78rem;max-width:190px}
-.provenance-panel[hidden]{display:none}
-.provenance-panel{background:#fffefa;border:1px solid #d9dfd5;border-radius:12px;padding:25px;display:flex;flex-direction:column}
-.prov-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid #d9dfd5;padding-bottom:17px}
-.cr-mark{width:46px;height:46px;border:2px solid #174f43;border-radius:50%;display:grid;place-items:center;font-weight:850;color:#174f43;flex:none}
-.prov-head h3{font-family:Georgia,serif;font-size:1.5rem;font-weight:500;margin:0}
-.prov-head p{margin:2px 0 0;color:#586761;font-size:.8rem}
-.demo-status{margin-left:auto;border-radius:20px;padding:6px 9px;background:#e4f1df;color:#245d3a;font-size:.72rem;font-weight:750;white-space:nowrap}
-.prov-list{list-style:none;padding:10px 0 0;margin:0;position:relative}
-.prov-list:before{content:"";position:absolute;left:11px;top:23px;bottom:25px;width:2px;background:#a8c9ae}
-.prov-list li{position:relative;padding:11px 0 11px 35px;border-bottom:1px solid #e7e9e2}
-.prov-list li:before{content:"";position:absolute;left:5px;top:19px;width:12px;height:12px;border:2px solid #438b54;background:white;border-radius:50%;z-index:1}
-.prov-list button{border:0;background:transparent;padding:0;text-align:left;width:100%;cursor:pointer;color:inherit}
-.prov-list button:focus-visible{outline:2px solid #174f43;outline-offset:4px}
-.prov-list strong{display:block;font-size:.9rem}
-.prov-list span{display:block;font-size:.8rem;color:#586761}
-.prov-list li.active{background:#f0f6ec;border-radius:5px}
-.prov-explainer{margin-top:14px;padding:13px 14px;background:#edf2ef;border-radius:8px;font-size:.82rem;color:#3e4b45;min-height:74px}
-.prov-explainer strong{color:#174f43}
-.prov-caveat{font-size:.78rem;color:#586761;margin:13px 0 0}
-.demo-caption{font-size:.78rem;color:#586761;margin-top:12px}
-@media(max-width:760px){.demo-layout{grid-template-columns:1fr}.demo-media,.demo-media img{min-height:290px}.provenance-panel{padding:19px}.demo-status{display:none}}
-
-
-/* Website-level provenance access bar */
-.site-provenance-bar{background:#dce9cf;color:#173f36;position:relative;z-index:8;border-top:1px solid #c4d6b6;border-bottom:1px solid #c4d6b6}
-.site-provenance-inner{width:min(1160px,calc(100% - 48px));margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.site-prov-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
-.site-prov-button{appearance:none;border:0;background:transparent;color:#173f36;padding:13px 12px;display:flex;align-items:center;gap:12px;font:700 .94rem var(--sans);cursor:pointer;border-radius:7px;min-height:52px}
-.site-prov-button:hover,.site-prov-button:focus-visible{background:#c9ddb9;outline:2px solid #174f43;outline-offset:1px;transform:translateY(-1px)}
-.site-prov-button[aria-current="true"]{background:#174f43;color:#fff;box-shadow:0 3px 10px #174f4325}
-.site-prov-button svg{width:27px;height:27px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.site-prov-panel{background:#f2f5ef;border-bottom:1px solid #d9dfd5;color:#182421}
-.site-prov-panel[hidden]{display:none}
-.site-prov-panel-inner{width:min(1160px,calc(100% - 48px));margin:auto;padding:28px 0 30px}
-.site-prov-panel-top{display:flex;justify-content:space-between;align-items:start;gap:20px}
-.site-prov-panel h2{font-size:1.8rem;margin:0 0 8px}
-.site-prov-panel p{margin:0 0 12px;color:#48564f;max-width:820px}
-.site-prov-close{border:1px solid #bac6bc;background:transparent;border-radius:4px;padding:7px 11px;cursor:pointer;color:#182421}
-.site-prov-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.site-prov-step{background:#fffefa;border:1px solid #d9dfd5;border-radius:7px;padding:15px}
-.site-prov-step b{display:block;color:#174f43;margin-bottom:5px}
-.site-prov-step span{font-size:.85rem;color:#586761}
-.site-prov-meta{font-size:.78rem!important;color:#586761!important;margin-top:15px!important}
-.site-prov-language{display:flex;align-items:center;gap:10px;margin:15px 0}
-.site-prov-language label{font-weight:700}
-.site-prov-language select{padding:9px 12px;border:1px solid #aab8ad;border-radius:4px;background:white;color:#182421;font:inherit}
-.site-prov-readout{background:white;border-left:3px solid #174f43;padding:16px 18px;border-radius:4px;max-width:900px}
-.site-prov-readout p{margin:0}
-.site-prov-live{font-size:.82rem;color:#405049;margin-top:12px}
-.site-prov-focus{outline:3px solid #d8ee76!important;outline-offset:4px!important}
-@media(max-width:760px){
- .site-provenance-inner{width:calc(100% - 24px);padding:8px 0}
- .site-prov-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
- .site-prov-button{justify-content:flex-start;padding:9px 7px;font-size:.82rem;gap:8px}
- .site-prov-button svg{width:23px;height:23px}
- .site-prov-panel-inner{width:calc(100% - 28px)}
- .site-prov-timeline{grid-template-columns:1fr 1fr}
-}
-@media(max-width:420px){.site-prov-timeline{grid-template-columns:1fr}}
-
-
-
-/* Standard centered website canvas and readable content measure */
-html{background:#edf1e9}
-body{
-  width:min(100%,1280px);
-  margin:0 auto;
-  background:var(--paper);
-  box-shadow:0 0 34px rgba(20,45,35,.08);
-  overflow-x:hidden;
-}
-.wrap{width:min(1080px,calc(100% - 64px));margin-left:auto;margin-right:auto}
-.site-provenance-bar{margin:0 14px 26px;width:calc(100% - 28px)}
-.site-provenance-inner{width:min(1080px,calc(100% - 48px))}
-@media(max-width:760px){
-  body{width:100%}
-  .wrap{width:min(calc(100% - 34px),620px)}
-  .site-provenance-bar{margin-left:8px;margin-right:8px;width:calc(100% - 16px)}
-  .site-provenance-inner{width:calc(100% - 24px)}
+:root[data-theme="dark"] {
+  --bg: #0E151C; --surface: #16202A; --fg: #E6ECF1; --muted: #A5B2BE; --line: #2C3946;
+  --accent: #A4AEFF; --accent-soft: #1F2650; --tag: #F4B074; --tag-soft: #3A2615; color-scheme: dark;
 }
 
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+  padding-inline: 20px; padding-block: 0;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--fg); color: var(--bg); padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 16px; }
+.wrap { max-width: 1040px; margin-inline: auto; }
 
-/* Interactive provenance choices integrated into the main hero banner */
-.hero .site-provenance-bar{
-  width:min(1080px,calc(100% - 64px));
-  margin:42px auto 0;
-  background:rgba(8,49,40,.34);
-  color:#f8f8ee;
-  border:1px solid rgba(225,244,203,.35);
-  border-radius:12px;
-  box-shadow:0 12px 32px rgba(5,34,28,.12);
-  backdrop-filter:blur(8px);
-}
-.hero .site-provenance-inner{width:100%;min-height:94px;padding:10px 14px;box-sizing:border-box}
-.hero .site-prov-actions{gap:8px}
-.hero .site-prov-button{
-  color:#f8f8ee;flex:1 1 0;justify-content:center;gap:11px;min-height:68px;
-  padding:12px 13px;border:1px solid transparent;border-radius:9px;
-  transition:background .2s ease,border-color .2s ease,transform .2s ease;
-}
-.hero .site-prov-button svg{width:30px;height:30px;color:#d9f36f;transition:transform .2s ease}
-.hero .site-prov-button span{font-size:.92rem;white-space:nowrap}
-.hero .site-prov-button:hover,.hero .site-prov-button:focus-visible{
-  background:rgba(235,246,220,.13);border-color:#d9f36f;outline:2px solid #d9f36f;
-  outline-offset:2px;transform:translateY(-2px)
-}
-.hero .site-prov-button:hover svg{transform:scale(1.12)}
-.hero .site-prov-button[aria-current="true"]{
-  background:#d9f36f;color:#173f36;border-color:#d9f36f;box-shadow:0 5px 16px rgba(0,0,0,.12)
-}
-.hero .site-prov-button[aria-current="true"] svg{color:#173f36}
-@media(max-width:760px){
- .hero .site-provenance-bar{width:calc(100% - 34px);margin-top:32px}
- .hero .site-provenance-inner{padding:8px}
- .hero .site-prov-actions{display:grid;grid-template-columns:1fr 1fr}
- .hero .site-prov-button{justify-content:flex-start;min-height:58px;padding:10px}
- .hero .site-prov-button span{white-space:normal;font-size:.85rem}
- .hero .site-prov-button svg{width:26px;height:26px}
-}
-@media(max-width:390px){
- .hero .site-prov-button{gap:7px;padding:8px}
- .hero .site-prov-button span{font-size:.78rem}
-}
+/* nav */
+nav.top { border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; justify-content: space-between; padding-block: 14px; }
+.brand { font-family: var(--mono); font-weight: 600; font-size: .9rem; letter-spacing: .02em; color: var(--fg); text-decoration: none; }
+nav.top ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .95rem; }
+nav.top ul a { color: var(--muted); text-decoration: none; }
+nav.top ul a:hover { color: var(--fg); text-decoration: underline; }
 
+/* hero */
+header.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; padding-block: 56px 48px; align-items: start; }
+.eyebrow { font-family: var(--mono); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
+h1 .label {
+  display: inline-block; font-family: var(--mono); font-weight: 600; font-size: .32em; letter-spacing: .06em;
+  vertical-align: .9em; padding: 4px 9px; border: 2px solid var(--tag); color: var(--tag); border-radius: 4px; margin-left: 6px;
+}
+.subtitle { font-size: 1.3rem; line-height: 1.4; color: var(--muted); margin: 0 0 26px; max-width: 34ch; text-wrap: balance; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 6px; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn.secondary { color: var(--accent); }
+.btn:hover { text-decoration: underline; }
 
-/* -------------------------------------------------------
-   DISCLOSURE FOR ALL — CHI 2027 bridge-inspired redesign
-   Palette: bridge gold, midnight blue, warm ivory, river teal
--------------------------------------------------------- */
-:root{
- --ink:#15243a;
- --muted:#536273;
- --paper:#f7f5ee;
- --white:#fffefa;
- --green:#123b4a;
- --mint:#dce9e7;
- --lime:#ffd600;
- --coral:#df7258;
- --line:#d9dfe1;
- --serif:Georgia,"Times New Roman",serif;
- --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- --navy:#14243a;
- --navy2:#203952;
- --bridge:#ffd600;
- --river:#0e7184;
- --teal:#d8e9e7;
- --cream:#f7f5ee;
- --valid:#24734d;
- --partial:#b77716;
- --missing:#687482;
- --conflict:#bd4c3b;
-}
-html{background:#e8edf0;scroll-behavior:smooth}
-body{max-width:1280px;margin:0 auto;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;box-shadow:0 0 40px #15243a12}
-.wrap{width:min(1100px,calc(100% - 64px));margin-inline:auto}
-header{background:var(--paper)}
-nav{height:78px;border-bottom:1px solid #d8dddf}
-.brand{font-size:.9rem;letter-spacing:.1em;color:var(--navy)}
-.brand span{color:var(--river)}
-.navlinks{gap:1.5rem;font-weight:650}
-.navlinks a{color:#46576a}
-.navlinks a:hover{color:var(--river)}
-.navlinks .cta{background:var(--navy);color:white;border-radius:2px}
-.menu{border-color:#b9c4cc;color:var(--navy)}
-.hero{
- background:var(--navy);
- color:#fffdf4;
- padding:76px 0 34px;
- position:relative;
- isolation:isolate;
- overflow:hidden;
-}
-.hero:before{
- content:"";position:absolute;z-index:-1;inset:0;opacity:.22;
- background:
-  radial-gradient(ellipse at 78% 18%,transparent 0 18%,#8fa7b8 18.1% 18.35%,transparent 18.5% 23%,#8fa7b8 23.1% 23.35%,transparent 23.5%),
-  linear-gradient(165deg,transparent 0 67%,#8299aa 67.1% 67.35%,transparent 67.5%),
-  repeating-linear-gradient(90deg,transparent 0 66px,#8fa7b8 67px 68px,transparent 69px 134px);
- clip-path:polygon(43% 0,100% 0,100% 100%,40% 100%);
-}
-.hero:after{
- content:"";position:absolute;z-index:-1;right:-90px;top:-225px;width:610px;height:610px;
- border:3px solid #ffd60055;border-radius:50%;
- box-shadow:0 0 0 38px #ffd60012,0 0 0 78px #ffffff08;
-}
-.kicker{color:var(--bridge);font-weight:800;letter-spacing:.19em}
-.hero h1{font-size:clamp(3.6rem,7vw,6.6rem);line-height:.94;max-width:780px;margin:28px 0 24px;color:#fffdf4}
-.hero h1 em{color:var(--bridge)}
-.hero .sub{font-size:clamp(1.2rem,2vw,1.65rem);color:#dce5eb;max-width:760px}
-.hero-meta{margin-top:32px}
-.pill{border:1px solid #a9b9c855;color:#edf1ef;border-radius:2px;background:#ffffff08}
-.hero-actions{margin-top:27px}
-.btn{border-radius:2px;transition:transform .18s,background .18s}
-.btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--bridge);color:var(--navy)}
-.btn.secondary{border-color:#a9bac9;color:white}
-.hero-note{color:#b8c6d1}
-.hero .site-provenance-bar{
- width:min(1100px,calc(100% - 64px));margin:36px auto 0;
- background:#203952;color:white;border:1px solid #53697d;
- border-radius:3px;box-shadow:0 12px 30px #08132155;backdrop-filter:blur(8px)
-}
-.hero .site-provenance-inner{width:100%;min-height:88px;padding:9px 14px;box-sizing:border-box}
-.hero .site-prov-actions{gap:8px}
-.hero .site-prov-button{
- color:#fff;flex:1 1 0;justify-content:center;gap:11px;min-height:66px;
- padding:12px;border:1px solid transparent;border-radius:2px;font-weight:750
-}
-.hero .site-prov-button svg{width:28px;height:28px;color:var(--bridge)}
-.hero .site-prov-button:hover,.hero .site-prov-button:focus-visible{
- background:#ffffff14;border-color:var(--bridge);outline:2px solid var(--bridge);outline-offset:2px
-}
-.hero .site-prov-button[aria-current="true"]{background:var(--bridge);color:var(--navy);border-color:var(--bridge)}
-.hero .site-prov-button[aria-current="true"] svg{color:var(--navy)}
-.intro{padding:82px 0;gap:64px}
-.eyebrow{color:var(--river);letter-spacing:.16em}
-h2{color:var(--navy);font-size:clamp(2.25rem,4vw,3.6rem)}
-.intro p{color:#394b5d}
-.note{border-color:var(--bridge);color:#536273}
-.section{border-color:var(--line);padding:76px 0}
-.section-head{margin-bottom:34px}
-.section-head p{color:var(--muted)}
-.theme{background:#fffefa;border:1px solid var(--line);border-top:3px solid var(--river);padding:26px;box-shadow:0 5px 18px #15243a08}
-.theme .num{color:#c28c00}
-.theme h3,.step h3,.person h3{color:var(--navy)}
-.question{border-color:var(--line)}
-.question b{color:var(--river)}
-.band{background:#e8eeec}
-.band p{color:#435466}
-.audience span{border-color:#b9c9c8}
-.submit{background:var(--navy);border-top:4px solid var(--bridge)}
-.submit p{color:#d7e1e7}
-.timeline{gap:14px}
-.step{border:1px solid var(--line);border-top:3px solid var(--bridge);background:white}
-.step .time{color:#9b7000}
-.access{background:#edf0eb}
-.person{border-color:var(--line);box-shadow:0 4px 15px #15243a08}
-.person a{color:var(--river)}
-.outcome{background:var(--bridge);color:var(--navy)}
-.outcome h2{color:var(--navy)}
-.outcome p{color:#38465a}
-footer{background:#101c2d;color:#f2f3ed}
-footer a{color:var(--bridge)}
-footer p{color:#bac7d0}
-.provenance-demo{background:#edf1ef;padding:78px 0;border-block:1px solid #d5dfe0}
-.demo-intro{max-width:760px}
-.demo-intro h2{max-width:730px}
-.demo-layout{gap:22px}
-.demo-media{border-radius:3px;background:var(--navy)}
-.demo-media img{border-radius:0}
-.cr-hotspot{background:var(--bridge);color:var(--navy);border:2px solid white;box-shadow:0 0 0 6px #ffd60040}
-.cr-hotspot:hover,.cr-hotspot:focus-visible{background:#ffe34a;outline-color:var(--navy)}
-.cr-hint{background:var(--navy);border:1px solid #ffffff55;border-radius:2px}
-.provenance-panel{border:1px solid #cbd5d8;border-radius:3px;box-shadow:0 10px 25px #14243a0c}
-.cr-mark{border-color:var(--river);color:var(--river);border-radius:2px}
-.demo-status{background:#fff2bf;color:#755400;border-radius:2px}
-.prov-list:before{background:#b7c8ca}
-.prov-list li:before{border-color:var(--river);border-radius:2px}
-.prov-list li.active{background:#edf4f2;border-radius:2px}
-.prov-explainer{background:#edf4f2;border-left:3px solid var(--river);border-radius:2px}
-.prov-explainer strong{color:var(--river)}
-.prov-caveat{background:#fff8dc;padding:12px;border-left:3px solid var(--bridge);color:#5c5334}
-.demo-caption{color:#536273}
-.site-provenance-bar{background:#e4ebea;color:var(--navy);border-color:#c8d4d5}
-.site-prov-button{color:var(--navy)}
-.site-prov-button:hover,.site-prov-button:focus-visible{background:#d4e2e0;outline-color:var(--river)}
-.site-prov-button[aria-current="true"]{background:var(--navy);color:white}
-.site-prov-button svg{color:var(--river)}
-.site-prov-panel{background:#edf1ef}
-.site-prov-readout{border-color:var(--river)}
-.site-prov-step b{color:var(--river)}
-@media(max-width:760px){
- .wrap{width:min(calc(100% - 34px),620px)}
- nav{height:66px}
- .navlinks{top:66px}
- .hero{padding:58px 0 28px}
- .hero:after{right:-390px;top:-260px}
- .hero .site-provenance-bar{width:calc(100% - 34px);margin-top:30px}
- .hero .site-provenance-inner{padding:7px}
- .hero .site-prov-actions{display:grid;grid-template-columns:1fr 1fr}
- .hero .site-prov-button{justify-content:flex-start;min-height:58px;padding:9px;gap:8px}
- .hero .site-prov-button span{white-space:normal;font-size:.82rem}
- .hero .site-prov-button svg{width:24px;height:24px}
- .intro,.band-grid,.details,.access-grid{grid-template-columns:1fr;gap:26px;padding-top:56px;padding-bottom:56px}
- .section{padding:58px 0}
- .theme-grid,.question-list,.timeline{grid-template-columns:1fr}
- .organizers{grid-template-columns:repeat(2,1fr)}
- .outcome-inner{display:block}.outcome p{margin-top:20px}
- .demo-layout{grid-template-columns:1fr}
-}
-@media(max-width:420px){
- .organizers{grid-template-columns:1fr}
- .hero h1{font-size:3.1rem}
- .hero .site-prov-button span{font-size:.76rem}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{transition:none!important;animation:none!important}
-}
+/* manifest card */
+.manifest { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; font-size: .95rem; }
+.manifest h2 { font-family: var(--mono); font-weight: 600; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; display: flex; gap: 8px; align-items: center; }
+.manifest h2 .cr { font-size: .75rem; border: 1.5px solid var(--muted); border-radius: 4px; padding: 1px 5px; }
+.manifest ol { list-style: none; margin: 0; padding: 0; position: relative; }
+.manifest ol::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.manifest li { position: relative; padding-left: 26px; padding-bottom: 14px; }
+.manifest li:last-child { padding-bottom: 0; }
+.manifest li::before { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.manifest .k { display: block; font-family: var(--mono); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.manifest .v { font-weight: 700; }
 
+/* sections */
+section { border-top: 1px solid var(--line); }
+section .wrap { padding-block: 52px; }
+h2.sec { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; }
+.sec-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; }
+.sec-label { font-family: var(--mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
+.prose { max-width: 66ch; }
+.prose p { margin: 0 0 16px; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.3; margin: 0 0 8px; }
 
-/* Beyond-the-Pin-inspired state explorer and bridge-like provenance pathway */
-.state-explorer{margin:30px 0 34px;padding:24px;background:#fffefa;border:1px solid #d5dfe0;border-top:4px solid var(--bridge);box-shadow:0 9px 24px #14243a0a}
-.state-explorer-head{display:flex;justify-content:space-between;align-items:start;gap:22px}
-.state-explorer-head h3{font:500 clamp(1.55rem,2.6vw,2.15rem)/1.12 var(--serif);color:var(--navy);margin:8px 0}
-.state-explorer-head p{margin:0;color:var(--muted);max-width:650px;font-size:.92rem}
-.state-explorer-tag{white-space:nowrap;background:#fff4bf;color:#705400;border:1px solid #ecd56a;padding:6px 9px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
-.state-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0 12px}
-.state-choice{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:8px;text-align:left;align-items:center;padding:13px;background:#f8f8f3;border:1px solid #dce2e2;color:var(--navy);cursor:pointer;min-height:70px}
-.state-choice .state-symbol{grid-row:1/3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:900;font-size:1.1rem}
-.state-choice strong{font-size:.9rem}
-.state-choice small{font-size:.72rem;color:var(--muted)}
-.state-choice[data-state="valid"] .state-symbol{background:#e1f0e7;color:var(--valid)}
-.state-choice[data-state="partial"] .state-symbol{background:#fff1d7;color:var(--partial)}
-.state-choice[data-state="missing"] .state-symbol{background:#e8edf1;color:var(--missing)}
-.state-choice[data-state="conflicting"] .state-symbol{background:#fae6e1;color:var(--conflict)}
-.state-choice.selected,.state-choice:focus-visible{outline:2px solid var(--river);outline-offset:1px;background:#edf4f2}
-.state-readout{display:flex;gap:13px;align-items:start;padding:16px;background:#edf3f2;border-left:4px solid var(--river);min-height:104px}
-.state-readout-mark{width:36px;height:36px;flex:none;display:grid;place-items:center;background:var(--navy);color:var(--bridge);font-size:1.25rem;font-weight:900}
-.state-readout strong{color:var(--navy)}
-.state-readout p{margin:4px 0 0;color:#4b5b68;font-size:.86rem}
-.bridge-pipeline{margin-top:28px;padding-top:22px;border-top:1px solid #dce2e2}
-.pipeline-track{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:18px 0 12px;position:relative}
-.pipeline-track:before{content:"";position:absolute;left:7%;right:7%;top:17px;height:3px;background:linear-gradient(90deg,#d6b500,#0e7184);z-index:0}
-.pipeline-node{position:relative;z-index:1;background:transparent;border:0;text-align:center;padding:0 6px;color:var(--navy);cursor:pointer}
-.pipeline-node b{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 8px;border-radius:50%;background:var(--navy);border:3px solid var(--paper);color:var(--bridge);font-size:.7rem}
-.pipeline-node strong{display:block;font-size:.78rem}
-.pipeline-node small{display:block;color:var(--muted);font-size:.67rem;line-height:1.25;margin-top:3px}
-.pipeline-node.active b,.pipeline-node:hover b,.pipeline-node:focus-visible b{background:var(--bridge);color:var(--navy);outline:2px solid var(--river);outline-offset:2px}
-.pipeline-note{background:#f8f7f0;border:1px solid #e0e1d8;padding:12px 14px;color:#485969;font-size:.82rem;margin:0}
-@media(max-width:760px){
- .state-explorer{padding:17px}
- .state-explorer-head{display:block}
- .state-explorer-tag{display:inline-block;margin-top:13px}
- .state-buttons{grid-template-columns:1fr 1fr}
- .pipeline-track{grid-template-columns:repeat(3,1fr);row-gap:18px}
- .pipeline-track:before{display:none}
-}
-@media(max-width:420px){.state-buttons{grid-template-columns:1fr}.pipeline-node small{display:none}.pipeline-node strong{font-size:.72rem}}
+/* assumptions */
+.assume { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.assume figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.assume .tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--tag); background: var(--tag-soft); padding: 2px 7px; border-radius: 3px; }
+.assume p { margin: 10px 0 0; font-size: .97rem; }
 
+/* themes */
+.themes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: t; }
+.themes li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding-block: 22px; border-bottom: 1px solid var(--line); counter-increment: t; }
+.themes li:first-child { padding-top: 4px; }
+.themes li::before { content: "T" counter(t); font-family: var(--mono); font-weight: 600; font-size: 1.05rem; color: var(--accent); padding-top: 2px; }
+.themes p { margin: 0 0 10px; max-width: 66ch; }
+.rq { background: var(--accent-soft); border-radius: 6px; padding: 10px 14px; max-width: 66ch; font-size: .98rem; }
+.rq b { font-family: var(--mono); font-weight: 600; color: var(--accent); margin-right: 6px; }
 
-/* CHI 2027-inspired expanded palette
-   Yellow remains the bridge-theme anchor; supporting colors carry the
-   river, city, and cross-disciplinary character through the full site. */
-:root{
- --chi-ink:#17263D;
- --chi-navy:#17263D;
- --chi-blue:#315B86;
- --chi-sky:#73B9D3;
- --chi-teal:#268C91;
- --chi-river:#3C8797;
- --chi-green:#6C9B78;
- --chi-lime:#B9CC65;
- --chi-yellow:#F2C230;
- --chi-gold:#D99A24;
- --chi-coral:#D97763;
- --chi-rose:#C77B91;
- --chi-violet:#8172A8;
- --chi-paper:#F7F5EF;
- --chi-white:#FFFDF8;
- --chi-stone:#E7E5DC;
- --chi-slate:#637181;
- --chi-line:#D5DCE0;
- --ink:var(--chi-ink);
- --navy:var(--chi-navy);
- --navy2:var(--chi-blue);
- --river:var(--chi-teal);
- --bridge:var(--chi-yellow);
- --paper:var(--chi-paper);
- --white:var(--chi-white);
- --muted:var(--chi-slate);
-}
-body{background:var(--chi-paper);color:var(--chi-ink)}
-html{background:#e6eaec}
-.hero{
- background:linear-gradient(118deg,#17263d 0%,#203e5b 54%,#245a68 100%);
-}
-.hero:before{
- opacity:.36;
- background:
-  radial-gradient(ellipse at 80% 17%,transparent 0 17%,#f2c230 17.1% 17.3%,transparent 17.45% 22%,#73b9d3 22.1% 22.3%,transparent 22.45%),
-  linear-gradient(165deg,transparent 0 67%,#d99a24 67.1% 67.35%,transparent 67.5%),
-  repeating-linear-gradient(90deg,transparent 0 66px,#73b9d3 67px 68px,transparent 69px 134px);
-}
-.hero:after{border-color:#f2c23066;box-shadow:0 0 0 38px #73b9d31c,0 0 0 78px #c77b9114}
-.kicker{color:var(--chi-yellow)}
-.hero h1 em{color:var(--chi-yellow)}
-.hero .sub{color:#e1eaf0}
-.btn.primary{background:var(--chi-yellow);color:var(--chi-ink)}
-.hero .site-provenance-bar{
- background:linear-gradient(100deg,#213a56,#245d6b 58%,#315b70);
- border:1px solid #7897a9;
-}
-.hero .site-prov-button svg{color:var(--chi-yellow)}
-.hero .site-prov-button:nth-child(2) svg{color:var(--chi-sky)}
-.hero .site-prov-button:nth-child(3) svg{color:#c5d98b}
-.hero .site-prov-button:nth-child(4) svg{color:#e6a0a7}
-.hero .site-prov-button[aria-current="true"]{background:var(--chi-yellow);color:var(--chi-ink)}
-.hero .site-prov-button[aria-current="true"] svg{color:var(--chi-ink)}
-.eyebrow{color:var(--chi-teal)}
-h2{color:var(--chi-ink)}
-.theme:nth-child(4n+1){border-top-color:var(--chi-yellow)}
-.theme:nth-child(4n+2){border-top-color:var(--chi-sky)}
-.theme:nth-child(4n+3){border-top-color:var(--chi-coral)}
-.theme:nth-child(4n){border-top-color:var(--chi-violet)}
-.theme:nth-child(4n+1) .num{color:#9a7411}
-.theme:nth-child(4n+2) .num{color:var(--chi-blue)}
-.theme:nth-child(4n+3) .num{color:#a84e3e}
-.theme:nth-child(4n) .num{color:var(--chi-violet)}
-.question b{color:var(--chi-teal)}
-.step:nth-child(6n+1){border-top-color:var(--chi-yellow)}
-.step:nth-child(6n+2){border-top-color:var(--chi-sky)}
-.step:nth-child(6n+3){border-top-color:var(--chi-teal)}
-.step:nth-child(6n+4){border-top-color:var(--chi-green)}
-.step:nth-child(6n+5){border-top-color:var(--chi-coral)}
-.step:nth-child(6n){border-top-color:var(--chi-violet)}
-.step .time{color:var(--chi-blue)}
-.person:nth-child(4n+1){border-top:3px solid var(--chi-sky)}
-.person:nth-child(4n+2){border-top:3px solid var(--chi-coral)}
-.person:nth-child(4n+3){border-top:3px solid var(--chi-green)}
-.person:nth-child(4n){border-top:3px solid var(--chi-violet)}
-.person a{color:var(--chi-teal)}
-.band{background:linear-gradient(110deg,#e6eff0,#f2eee4 58%,#f5e9e6)}
-.access{background:#eaf0ed}
-.submit{background:linear-gradient(115deg,#17263d,#24566a);border-top:4px solid var(--chi-yellow)}
-.outcome{background:var(--chi-yellow)}
-.outcome h2{color:var(--chi-ink)}
-.provenance-demo{background:linear-gradient(135deg,#edf2f0,#f4eee7)}
-.demo-status{background:#fff1c5;color:#785800}
-.cr-mark{border-color:var(--chi-teal);color:var(--chi-teal)}
-.cr-hotspot{background:var(--chi-yellow);color:var(--chi-ink)}
-.prov-explainer{background:#e8f1f0;border-left-color:var(--chi-teal)}
-.prov-explainer strong{color:var(--chi-teal)}
-.prov-caveat{background:#fff5dc;border-left-color:var(--chi-gold)}
-.state-explorer{border-top-color:var(--chi-yellow);background:var(--chi-white)}
-.state-choice[data-state="valid"] .state-symbol{background:#e1efe5;color:#34764b}
-.state-choice[data-state="partial"] .state-symbol{background:#fff0cb;color:#986400}
-.state-choice[data-state="missing"] .state-symbol{background:#e8edf1;color:#637181}
-.state-choice[data-state="conflicting"] .state-symbol{background:#f8e5e1;color:#b64e42}
-.state-choice.selected,.state-choice:focus-visible{outline-color:var(--chi-teal);background:#e8f1f0}
-.state-readout{background:#e8f1f0;border-left-color:var(--chi-teal)}
-.state-readout-mark{background:var(--chi-ink);color:var(--chi-yellow)}
-.pipeline-node:nth-child(6n+1) b{background:var(--chi-yellow);color:var(--chi-ink)}
-.pipeline-node:nth-child(6n+2) b{background:var(--chi-sky);color:var(--chi-ink)}
-.pipeline-node:nth-child(6n+3) b{background:var(--chi-teal);color:white}
-.pipeline-node:nth-child(6n+4) b{background:var(--chi-green);color:white}
-.pipeline-node:nth-child(6n+5) b{background:var(--chi-coral);color:white}
-.pipeline-node:nth-child(6n) b{background:var(--chi-violet);color:white}
-.pipeline-node.active b,.pipeline-node:hover b,.pipeline-node:focus-visible b{outline:2px solid var(--chi-ink);outline-offset:2px;filter:saturate(1.1)}
-.pipeline-track:before{background:linear-gradient(90deg,var(--chi-yellow),var(--chi-sky),var(--chi-teal),var(--chi-green),var(--chi-coral),var(--chi-violet))}
-.site-provenance-bar{background:#e6eeed;color:var(--chi-ink);border-color:#c9d6d8}
-.site-prov-button{color:var(--chi-ink)}
-.site-prov-button:nth-child(1) svg{color:var(--chi-blue)}
-.site-prov-button:nth-child(2) svg{color:var(--chi-teal)}
-.site-prov-button:nth-child(3) svg{color:var(--chi-coral)}
-.site-prov-button:nth-child(4) svg{color:var(--chi-violet)}
-.site-prov-button:hover,.site-prov-button:focus-visible{background:#d8e8e7;outline-color:var(--chi-teal)}
-.site-prov-button[aria-current="true"]{background:var(--chi-ink);color:white}
-footer{background:#121e31}
-footer a{color:var(--chi-yellow)}
-footer:before{background:var(--chi-teal)}
-/* Palette swatches are also available to support future page additions. */
+/* submit */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+ul.ticks { margin: 0; padding-left: 1.2em; }
+ul.ticks li { margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 5px 12px; border-radius: 999px; font-size: .93rem; }
 
+/* dates */
+.dates { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dates th, .dates td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dates th { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.tba { font-family: var(--mono); font-size: .85rem; color: var(--tag); }
+.note { font-size: .92rem; color: var(--muted); margin-top: 12px; }
+
+/* schedule */
+.sched-wrap { overflow-x: auto; }
+.sched { width: 100%; min-width: 520px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sched td, .sched th { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.sched th { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.sched .block td { font-weight: 700; background: var(--surface); }
+.sched .dur { font-family: var(--mono); white-space: nowrap; color: var(--muted); }
+.sched .sub td:first-child { padding-left: 26px; }
+
+/* organizers */
+.orgs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.orgs li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
+.av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-weight: 600; font-size: .9rem; display: grid; place-items: center; }
+.orgs .name { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.orgs .aff { color: var(--muted); font-size: .93rem; line-height: 1.4; }
+.orgs .role { font-size: .93rem; margin-top: 8px; line-height: 1.45; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 28px 40px; font-size: .92rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (max-width: 820px) {
+  header.hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 36px; }
+  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .sec-label { padding-top: 0; }
+  .assume, .two { grid-template-columns: minmax(0, 1fr); }
+  .themes li { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
 </style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
- <nav aria-label="Main navigation">
-  <a class="brand" href="#top">Disclosure <span>for All</span></a>
-  <button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
-  <div class="navlinks" id="navlinks">
-   <a href="#about">About</a><a href="#themes">Themes</a><a href="#participate">Participate</a>
-   <a href="#program">Program</a><a href="#organizers">Organizers</a>
-   <a class="cta" href="#submit">Submit a position paper</a>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<nav class="top" aria-label="Workshop sections">
+  <div class="wrap">
+    <a class="brand" href="#top">AI-Disclosure4All · CHI 2027</a>
+    <ul>
+      <li><a href="#themes">Themes</a></li>
+      <li><a href="#submit">Submit</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+    </ul>
   </div>
- </nav>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">CHI 2027 Workshop · Call for Participation</p>
+      <h1>Disclosure for All <span class="label" aria-hidden="true">AI</span></h1>
+      <p class="subtitle">Accessible and culturally grounded AI provenance</p>
+      <div class="prose">
+        <p>AI-generated and AI-edited media travel across platforms and communities. The labels, icons, and Content Credentials meant to disclose how that media was made are often hard to find, inaccessible, or read differently across cultures. This in-person workshop brings together accessibility, HCI, media, security, and standards communities to design disclosure that works for everyone.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#submit">How to submit</a>
+        <a class="btn secondary" href="https://ai-disclosure4all.github.io/">Workshop website</a>
+      </div>
+    </div>
+
+    <aside class="manifest" aria-label="Workshop at a glance">
+      <h2>Workshop flow · TBA</h2>
+      <ol>
+        <li><span class="k">Venue</span><span class="v">ACM CHI 2027, in person</span></li>
+        <li><span class="k">Submission</span><span class="v">2–4 page position paper or statement of interest</span></li>
+        <li><span class="k">Alternative formats</span><span class="v">Accessible formats welcome</span></li>
+        <li><span class="k">Participants</span><span class="v">25–35 expected</span></li>
+        <li><span class="k">Outputs</span><span class="v">Design principles, example patterns, research agenda</span></li>
+      </ol>
+    </aside>
+  </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
- <div class="wrap">
-  <div class="kicker">CHI 2027 · Workshop · Pittsburgh, Pennsylvania</div>
-  <h1>Disclosure<br>for <em>All.</em></h1>
-  <div class="sub">Accessible and Culturally Grounded AI Provenance</div>
-  <div class="hero-meta">
-   <span class="pill">May 10–14, 2027</span><span class="pill">In-person workshop</span>
-   <span class="pill">2–4 page position papers</span>
-  </div>
-  <div class="hero-actions">
-   <a class="btn primary" href="#submit">Contribute to the conversation ↗</a>
-   <a class="btn secondary" href="#themes">Explore the workshop</a>
-  </div>
-  <div class="hero-note">Workshop date and room will be announced by CHI.</div>
- </div>
 
- <div class="site-provenance-bar" role="region" aria-label="Explore this website's provenance">
- <div class="site-provenance-inner">
-  <div class="site-prov-actions">
-   <button class="site-prov-button" type="button" data-prov-mode="see" aria-current="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>See it</span>
-   </button>
-   <button class="site-prov-button" type="button" data-prov-mode="hear" aria-current="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2M7 8v8M11 5v14M15 9v6M19 11v2"/><path d="M3 11c0-5 4-9 9-9s9 4 9 9"/></svg><span>Hear it</span>
-   </button>
-   <button class="site-prov-button" type="button" data-prov-mode="feel" aria-current="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5a1.7 1.7 0 0 1 3.4 0v6-8a1.7 1.7 0 0 1 3.4 0v8-6a1.7 1.7 0 0 1 3.4 0v8-4a1.7 1.7 0 0 1 3.4 0v8c0 4-2.8 7-6.8 7h-2.2c-2.2 0-3.8-1-5-2.7L3.5 15a1.8 1.8 0 0 1 2.8-2.2L8 15"/></svg><span>Feel it</span>
-   </button>
-   <button class="site-prov-button" type="button" data-prov-mode="language" aria-current="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Read it in your language</span>
-   </button>
-  </div>
- </div>
-</div>
-</section>
-
-
-
-
-<section class="intro wrap" id="about">
- <div><div class="eyebrow">The premise</div><h2>Disclosure is only useful when people can find it, understand it, and act on it.</h2></div>
- <div>
-  <p>AI-generated and AI-edited media increasingly circulate across platforms and communities. Yet disclosure and provenance cues can be difficult to find, inaccessible across modalities, or interpreted differently across languages and cultural contexts.</p>
-  <p>Provenance standards can document how content was created or modified. But a record of content history is not, by itself, evidence that content is true, safe, or trustworthy. What information do people need? How should it be communicated? And whose assumptions shape the answers?</p>
-  <p>This workshop brings together researchers and practitioners across accessibility, HCI, usable security, media communication, and provenance standards to develop a shared research agenda for inclusive AI provenance.</p>
-  <div class="note">We ask not only whether an AI disclosure exists, but whether it communicates meaningful, actionable information across different abilities, languages, communities, and contexts.</div>
- </div>
-</section>
-
-
-<section class="provenance-demo" id="provenance-demo">
- <div class="wrap">
-  <div class="demo-intro">
-   <div class="eyebrow">Interactive example · Content Credentials (CR)</div>
-   <h2>Explore provenance in action for this very website.</h2>
-   <p>Here is the website you are visiting. Wonder how this page was created, what materials and tools contributed to it, and what a provenance record could tell you? Select the <strong>CR</strong> badge on the image to inspect an illustrative, C2PA-style record.</p>
-  </div>
-
-  <div class="state-explorer" aria-labelledby="stateExplorerTitle">
-   <div class="state-explorer-head">
-    <div>
-     <div class="eyebrow">Try the interaction · Four provenance states</div>
-     <h3 id="stateExplorerTitle">One piece of content. Four possible provenance conditions.</h3>
-     <p>Choose a state to see how a disclosure might explain what is known—and what remains uncertain.</p>
+<section id="themes" aria-labelledby="themes-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Themes</div>
+      <div>
+        <h2 class="sec" id="themes-h">Four themes, four research questions</h2>
+        <ol class="themes">
+          <li>
+            <div>
+              <h3>Information needs and provenance</h3>
+              <p>Provenance standards can record how content was created or modified. We know less about which parts of that history people need in different contexts, and how to present it without it being read as a guarantee of truth.</p>
+              <p class="rq"><b>RQ1</b>What information about AI involvement and content history do people need to understand and act on provenance in different contexts, and what can a provenance record meaningfully support?</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Perceivability across abilities and modalities</h3>
+              <p>AI disclosures are designed mainly around visual cues. Do they communicate equivalent information through visual, auditory, and haptic access, and across cultures?</p>
+              <p class="rq"><b>RQ2</b>How can disclosures communicate equivalent and actionable information across access modes, languages, and platform interfaces?</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Culture, language, and community</h3>
+              <p>Security warnings have historically been designed for Western users, and many internet users live outside the contexts current AI labels were made for. Designing with Global South communities, low-resource language speakers, and sign language users can surface different understandings of authorship, editing, evidence, and uncertainty.</p>
+              <p class="rq"><b>RQ3</b>How do cultural norms, community histories, language, and the stakes of an interaction shape how people interpret AI involvement, authorship, editing, evidence, and uncertainty?</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Methods, standards, and governance</h3>
+              <p>HCI research can supply the design and evaluation evidence that standards and regulations need, so accessibility and cultural context are built in from the start instead of added after technical standards are set.</p>
+              <p class="rq"><b>RQ4</b>What strategies are needed for engaging diverse communities in evaluating the effectiveness of AI disclosure, and informing standards?</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </div>
-    <span class="state-explorer-tag">Interactive example</span>
-   </div>
-   <div class="state-buttons" role="group" aria-label="Choose a provenance state">
-    <button type="button" class="state-choice selected" data-state="valid" aria-pressed="true"><span class="state-symbol">✓</span><strong>Valid</strong><small>Signed and intact</small></button>
-    <button type="button" class="state-choice" data-state="partial" aria-pressed="false"><span class="state-symbol">◐</span><strong>Partial</strong><small>Some history unavailable</small></button>
-    <button type="button" class="state-choice" data-state="missing" aria-pressed="false"><span class="state-symbol">○</span><strong>Missing</strong><small>No credentials found</small></button>
-    <button type="button" class="state-choice" data-state="conflicting" aria-pressed="false"><span class="state-symbol">≠</span><strong>Conflicting</strong><small>Signals disagree</small></button>
-   </div>
-   <div class="state-readout" id="stateReadout" aria-live="polite">
-    <div class="state-readout-mark" id="stateReadoutMark">✓</div>
-    <div><strong id="stateReadoutTitle">Valid · Signed and intact</strong><p id="stateReadoutText">A credential is present and its signature validates. The record reports a known signer and a documented edit history. This supports an account of origin and changes; it does not prove that the content itself is true.</p></div>
-   </div>
-   <div class="bridge-pipeline">
-    <div class="eyebrow">From infrastructure to human experience</div>
-    <div class="pipeline-track" role="group" aria-label="Explore the provenance journey">
-     <button type="button" data-pipeline="0" class="pipeline-node active" aria-pressed="true"><b>01</b><strong>Create</strong><small>Content is made</small></button>
-     <button type="button" data-pipeline="1" class="pipeline-node" aria-pressed="false"><b>02</b><strong>Attest</strong><small>Origin is recorded</small></button>
-     <button type="button" data-pipeline="2" class="pipeline-node" aria-pressed="false"><b>03</b><strong>Distribute</strong><small>Content travels</small></button>
-     <button type="button" data-pipeline="3" class="pipeline-node" aria-pressed="false"><b>04</b><strong>Surface</strong><small>A cue is noticed</small></button>
-     <button type="button" data-pipeline="4" class="pipeline-node" aria-pressed="false"><b>05</b><strong>Interpret</strong><small>Meaning is formed</small></button>
-     <button type="button" data-pipeline="5" class="pipeline-node" aria-pressed="false"><b>06</b><strong>Act</strong><small>People decide</small></button>
+  </div>
+</section>
+
+<section id="submit" aria-labelledby="submit-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Call for participation</div>
+      <div>
+        <h2 class="sec" id="submit-h">Submit a position paper</h2>
+        <div class="two">
+          <div class="prose">
+            <h3>What to submit</h3>
+            <p>A 2–4 page position paper or statement of interest describing relevant research, practice, experience, a concrete case, or an open question. Accessible alternative formats are welcome.</p>
+            <h3>Example topics</h3>
+            <ul class="ticks">
+              <li>Whether AI disclosures are understandable with screen readers and other assistive technologies</li>
+              <li>How provenance cues translate across languages, sign languages, and cultural contexts</li>
+              <li>How disclosure needs vary by platform, modality, and the stakes of an interaction</li>
+              <li>What users need from C2PA and Content Credentials compared with what they record</li>
+              <li>Methods for co-designing and evaluating disclosure with diverse communities</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <h3>Who should apply</h3>
+            <div class="chips">
+              <span class="chip">HCI researchers</span>
+              <span class="chip">Accessibility practitioners</span>
+              <span class="chip">Creators</span>
+              <span class="chip">Journalists</span>
+              <span class="chip">Platform specialists</span>
+              <span class="chip">Standards specialists</span>
+              <span class="chip">Policymakers</span>
+            </div>
+            <p style="margin-top:16px">We especially welcome people with disabilities and contributors from the Global South and low-resource language communities.</p>
+            <h3>Review and publication</h3>
+            <p>Submissions are reviewed for relevance and potential to contribute to discussion. We will select participants across disciplines, regions, career stages, and perspectives. With author consent, accepted contributions will be shared with participants two weeks before the workshop and published on the workshop website (for example, linked to arXiv), alongside an accessible synthesis of outcomes.</p>
+            <p>At least one author of each accepted submission should attend in person.</p>
+            <p><a class="btn primary" href="https://ai-disclosure4all.github.io/">Submit via the workshop website</a></p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:36px">Important dates</h3>
+        <table class="dates">
+          <thead><tr><th scope="col">Milestone</th><th scope="col">Date</th></tr></thead>
+          <tbody>
+            <tr><td>Submission deadline</td><td class="tba">To be announced</td></tr>
+            <tr><td>Notification of acceptance</td><td class="tba">To be announced</td></tr>
+            <tr><td>Accepted contributions shared with participants</td><td>Two weeks before the workshop</td></tr>
+            <tr><td>Workshop at CHI 2027</td><td class="tba">To be announced</td></tr>
+          </tbody>
+        </table>
+        <p class="note">All deadlines are anywhere on Earth (AoE). Check the workshop website for updates.</p>
+      </div>
     </div>
-    <p class="pipeline-note" id="pipelineNote" aria-live="polite">Create · A photo, video, audio clip, or AI-generated asset comes into being. What should be recorded at the moment of creation?</p>
-   </div>
   </div>
+</section>
 
-  <div class="demo-layout website-demo-layout">
-   <div>
-    <div class="demo-media website-demo-media">
-     <img src="website-hero-example.webp" alt="Screenshot of the Disclosure for All CHI 2027 workshop website hero: a deep green background, large cream and lime title typography, and the subtitle Accessible and Culturally Grounded AI Provenance." />
-     <button class="cr-hotspot" id="crToggle" type="button" aria-expanded="false" aria-controls="provenancePanel" aria-label="Open Content Credentials-style provenance details for this website">CR</button>
-     <div class="cr-hint" id="crHint">Select CR to inspect this website's provenance</div>
+<section id="organizers" aria-labelledby="org-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Organizers</div>
+      <div>
+        <h2 class="sec" id="org-h">Organizing team</h2>
+        <ul class="orgs">
+          <li><span class="av" aria-hidden="true">TS</span><div><div class="name">Tanusree Sharma</div><div class="aff">Penn State, USA</div><p class="role">Security, accessibility, and AI provenance across abilities. Leads workshop coordination and synthesis.</p></div></li>
+          <li><span class="av" aria-hidden="true">AS</span><div><div class="name">Abigale Stangl</div><div class="aff">Georgia Institute of Technology, USA</div><p class="role">Vision-to-language systems and multimodal accessibility. Guides the workshop's accessibility focus.</p></div></li>
+          <li><span class="av" aria-hidden="true">LD</span><div><div class="name">Lili Dudas</div><div class="aff">Penn State, USA</div><p class="role">Privacy, governance, and tradeoffs of disclosure and transparency in AI.</p></div></li>
+          <li><span class="av" aria-hidden="true">MT</span><div><div class="name">Mindy Tran</div><div class="aff">Max Planck Institute for Security and Privacy, Germany</div><p class="role">Security, privacy, and safety needs of deaf and hard of hearing communities.</p></div></li>
+          <li><span class="av" aria-hidden="true">SS</span><div><div class="name">S. Shyam Sundar</div><div class="aff">Penn State, USA</div><p class="role">Director, Center for Socially Responsible AI. Credibility, trust, and warranted provenance cues.</p></div></li>
+          <li><span class="av" aria-hidden="true">NA</span><div><div class="name">Nova Ahmed</div><div class="aff">North South University, Bangladesh</div><p class="role">Human-centered computing and Feminist HCI; how culture shapes the meaning of disclosure.</p></div></li>
+          <li><span class="av" aria-hidden="true">YZ</span><div><div class="name">Yixin Zou</div><div class="aff">Max Planck Institute for Security and Privacy, Germany</div><p class="role">Inclusive security advice for Deaf communities and the Majority World.</p></div></li>
+          <li><span class="av" aria-hidden="true">DG</span><div><div class="name">Dilrukshi Gamage</div><div class="aff">University of Colombo, Sri Lanka</div><p class="role">AI-generated misinformation and its societal implications in the Global South.</p></div></li>
+          <li><span class="av" aria-hidden="true">FS</span><div><div class="name">Filipo Sharevski</div><div class="aff">DePaul University, USA</div><p class="role">AI deception aimed at at-risk populations; provenance through assistive technologies.</p></div></li>
+          <li><span class="av" aria-hidden="true">CV</span><div><div class="name">Christian Vogler</div><div class="aff">Gallaudet University, USA</div><p class="role">Text-to-speech, voice cloning, and accessible provenance for sign language users.</p></div></li>
+          <li><span class="av" aria-hidden="true">RK</span><div><div class="name">Raja Kushalnagar</div><div class="aff">Gallaudet University, USA</div><p class="role">Director, AI, Accessibility, and Sign Language (AIASL) Center. Sign language recognition, captioning, and signing avatars.</p></div></li>
+        </ul>
+      </div>
     </div>
-    <p class="demo-caption">This is a screenshot of the actual workshop website—not a sample photograph. The record at right describes the disclosed process behind this website and distinguishes reported information from cryptographically verified claims.</p>
-   </div>
-   <div class="provenance-panel" id="provenancePanel" hidden>
-    <div class="prov-head">
-     <div class="cr-mark" aria-hidden="true">CR</div>
-     <div><h3>Content Credentials</h3><p>Website provenance · C2PA-style view</p></div>
-     <span class="demo-status">Illustrative</span>
-    </div>
-    <ol class="prov-list" aria-label="Website provenance assertions">
-     <li class="active"><button type="button" data-step="asset" aria-pressed="true"><strong>Asset</strong><span>Disclosure for All · CHI 2027 website</span></button></li>
-     <li><button type="button" data-step="ingredients" aria-pressed="false"><strong>Ingredients</strong><span>Workshop materials and organizer-supplied assets</span></button></li>
-     <li><button type="button" data-step="actions" aria-pressed="false"><strong>Actions</strong><span>AI-assisted writing, design, and implementation</span></button></li>
-     <li><button type="button" data-step="media" aria-pressed="false"><strong>Media and interface</strong><span>Portrait, visual assets, interaction code</span></button></li>
-     <li><button type="button" data-step="validation" aria-pressed="false"><strong>Signature and validation</strong><span>No signed C2PA manifest attached</span></button></li>
-    </ol>
-    <div class="prov-language-tools" id="provLanguageTools" hidden>
-     <p><strong>Choose a language for this provenance summary:</strong></p>
-     <div class="prov-language-buttons" role="group" aria-label="Provenance summary language">
-      <button type="button" data-prov-language="en" aria-pressed="true">English</button>
-      <button type="button" data-prov-language="es" aria-pressed="false">Español</button>
-      <button type="button" data-prov-language="bn" aria-pressed="false">বাংলা</button>
-     </div>
-    </div>
-    <div class="prov-explainer" id="provExplainer" aria-live="polite"><strong>Asset.</strong> This is the Disclosure for All workshop website. The screenshot shows its landing-page hero and visual identity.</div>
-    <p class="prov-caveat"><strong>Important:</strong> This is a human-readable, C2PA-inspired disclosure based on the website's development process. It is not a cryptographically signed C2PA manifest. It does not independently verify every asset, action, contributor, or version of the site.</p>
-   </div>
   </div>
- </div>
 </section>
 
-<section class="section" id="themes">
- <div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">Four connected themes</div><h2>What should disclosure make possible?</h2></div>
-   <p>We will examine the assumptions behind current disclosure systems and identify what inclusive, meaningful provenance could look like in practice.</p>
-  </div>
-  <div class="theme-grid">
-   <article class="theme"><div class="num">01</div><h3>Information needs &amp; provenance</h3><p>What aspects of content history matter in different situations? What can provenance records meaningfully establish—and what should they not imply about truth or authenticity?</p></article>
-   <article class="theme"><div class="num">02</div><h3>Perceivability across abilities &amp; modalities</h3><p>How can disclosures communicate equivalent and actionable information through visual, auditory, haptic, and assistive-technology-mediated experiences?</p></article>
-   <article class="theme"><div class="num">03</div><h3>Culture, language &amp; community</h3><p>How do cultural norms, community histories, language, and local stakes shape interpretations of AI involvement, authorship, editing, evidence, and uncertainty?</p></article>
-   <article class="theme"><div class="num">04</div><h3>Methods, standards &amp; governance</h3><p>How can inclusive research and community evaluation inform the design of provenance standards, platform practices, and AI disclosure governance?</p></article>
-  </div>
- </div>
-</section>
-
-<section class="band">
- <div class="wrap band-grid">
-  <div><div class="eyebrow">Questions to work through together</div><h2>From technical records to human understanding.</h2>
-   <p>We will use shared cases and collaborative discussion to examine where disclosure succeeds, where it breaks down, and what different communities need from it.</p>
-  </div>
-  <div class="question-list">
-   <div class="question"><b>Q1</b><p>What information about AI involvement and content history do people need to understand and act on provenance in different contexts, and what can a provenance record meaningfully support?</p></div>
-   <div class="question"><b>Q2</b><p>How can disclosures communicate equivalent and actionable information across access modes, languages, and platform interfaces?</p></div>
-   <div class="question"><b>Q3</b><p>How do cultural norms, community histories, language, and the stakes of an interaction shape how people interpret AI involvement, authorship, editing, evidence, and uncertainty?</p></div>
-   <div class="question"><b>Q4</b><p>What strategies are needed for engaging diverse communities in evaluating AI disclosure effectiveness and informing standards?</p></div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="participate">
- <div class="wrap details">
-  <div>
-   <div class="eyebrow">Who should participate</div><h2>Bring your perspective. Help shape the agenda.</h2>
-   <p>We welcome contributions from people working across disciplines and communities. You do not need to work on every theme: a focused case, emerging question, design experience, or critique can help move the conversation forward.</p>
-   <div class="audience">
-    <span>HCI researchers</span><span>Accessibility practitioners</span><span>Disabled researchers &amp; advocates</span>
-    <span>AI and security researchers</span><span>Media &amp; communication scholars</span><span>Creators &amp; journalists</span>
-    <span>Platform &amp; standards specialists</span><span>Policymakers</span><span>Community organizations</span>
-   </div>
-  </div>
-  <aside class="submit" id="submit">
-   <div class="eyebrow" style="color:#d8ee76">Call for participation</div>
-   <h3>Submit a 2–4 page position paper</h3>
-   <p>Describe relevant research, practice, experience, a concrete case, or a question that can inform discussion. Accessible alternative formats are welcome.</p>
-   <p><strong>Submission:</strong> The submission form/link will be added here.</p>
-   <a class="btn primary" href="mailto:tfs5747@psu.edu?subject=Disclosure%20for%20All%20%E2%80%94%20CHI%202027%20Workshop">Contact the organizers ↗</a>
-   <p class="small">Submission deadline and notification date: to be announced.</p>
-  </aside>
- </div>
-</section>
-
-<section class="section">
- <div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">How to contribute</div><h2>What to include in your submission</h2></div>
-   <p>We are interested in contributions that make assumptions visible, bring overlooked experiences into view, and open up productive questions for the community.</p>
-  </div>
-  <div class="timeline">
-   <article class="step"><div class="time">01 · Format</div><h3>2–4 pages</h3><p>Submit a position paper describing relevant research, practice, experience, a concrete case, or a question. Accessible alternative formats are welcome.</p></article>
-   <article class="step"><div class="time">02 · Focus</div><h3>One or more themes</h3><p>Address information needs and provenance, accessibility and modalities, culture and community, or methods, standards, and governance.</p></article>
-   <article class="step"><div class="time">03 · Review</div><h3>Curated participation</h3><p>Submissions will be reviewed for relevance and their potential to contribute to discussion. We aim to bring together varied disciplines, regions, career stages, and perspectives.</p></article>
-  </div>
-  <p class="note" style="margin-top:22px">Accepted contributions will be shared with workshop participants and may be published on this website with author consent. Final submission instructions, template, and dates will be posted when confirmed.</p>
- </div>
-</section>
-
-<section class="section" id="program">
- <div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">Workshop format</div><h2>Listen, question, map, synthesize.</h2></div>
-   <p>The workshop combines an invited keynote, participant lightning talks, guided discussion circles, and collaborative synthesis. It is designed around shared inquiry—not a sequence of paper presentations.</p>
-  </div>
-  <div class="timeline">
-   <article class="step"><div class="time">Opening</div><h3>Invited keynote</h3><p>Situate current empirical, technological, and policy perspectives on AI disclosure and provenance, and provoke discussion about who disclosure is designed for, in what modality, and with what consequences when it fails.</p></article>
-   <article class="step"><div class="time">Exchange</div><h3>Participant lightning talks</h3><p>Short presentations surface diverse perspectives, common challenges, and assumptions to carry into the group discussions.</p></article>
-   <article class="step"><div class="time">Discussion</div><h3>Guided discussion circles</h3><p>Small groups use shared cases to explore evidentiary boundaries, access modalities, cultural interpretation, and community context.</p></article>
-   <article class="step"><div class="time">Synthesis</div><h3>Collaborative mapping</h3><p>Participants map shared and competing interpretations, identify unmet needs, and prioritize design opportunities and research directions.</p></article>
-   <article class="step"><div class="time">Closing</div><h3>Next steps</h3><p>We will summarize key takeaways, invite continued collaboration, and gather feedback on the accessibility of the workshop itself.</p></article>
-   <article class="step"><div class="time">Format</div><h3>Two-session workshop</h3><p>The proposal describes two 90-minute sessions with a short break. The exact schedule, date, and room will be confirmed by CHI.</p></article>
-  </div>
- </div>
-</section>
-
-<section class="section access" id="accessibility">
- <div class="wrap access-grid">
-  <div><div class="eyebrow">Accessibility &amp; inclusion</div><h2>Access is part of the work—not an afterthought.</h2></div>
-  <div>
-   <p>We are committed to making the workshop accessible and inclusive to participants with diverse abilities and experiences. We will follow ACM SIGCHI accessibility guidance and provide workshop materials in accessible formats.</p>
-   <ul>
-    <li>Accessible formats for the call for participation, website, and presentation materials.</li>
-    <li>Presenters are encouraged to use clear visuals and provide alternative text for images.</li>
-    <li>Discussion activities will include verbal and digital participation options, including a screen-reader-accessible shared document or whiteboard.</li>
-    <li>Participants may contribute verbally or ask a group member or note taker to record their input.</li>
-    <li>Please contact the organizers in advance about access needs, including mobility, vision, hearing, or cognitive support.</li>
-   </ul>
-   <p>Accessibility contact: <a href="mailto:tfs5747@psu.edu">tfs5747@psu.edu</a></p>
-  </div>
- </div>
-</section>
-
-<section class="section" id="organizers">
- <div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">Organizing team</div><h2>A conversation across disciplines and contexts.</h2></div>
-   <p>The organizing team brings together expertise in accessibility, usable security, AI provenance, media communication, and culturally grounded HCI.</p>
-  </div>
-  <div class="organizers">
-   <article class="person"><h3>Tanusree Sharma</h3><p>Pennsylvania State University</p><a href="mailto:tfs5747@psu.edu">tfs5747@psu.edu</a></article>
-   <article class="person"><h3>Abigale Stangl</h3><p>Georgia Institute of Technology</p><a href="mailto:abigale.stangl@design.gatech.edu">abigale.stangl@design.gatech.edu</a></article>
-   <article class="person"><h3>Lili Dudas</h3><p>Pennsylvania State University</p><a href="mailto:lzd5436@psu.edu">lzd5436@psu.edu</a></article>
-   <article class="person"><h3>Mindy Tran</h3><p>Max Planck Institute for Security and Privacy</p><a href="mailto:mindy.tran@mpi-sp.org">mindy.tran@mpi-sp.org</a></article>
-   <article class="person"><h3>S. Shyam Sundar</h3><p>Pennsylvania State University</p><a href="mailto:sss12@psu.edu">sss12@psu.edu</a></article>
-   <article class="person"><h3>Nova Ahmed</h3><p>North South University</p><a href="mailto:nova.ahmed@northsouth.edu">nova.ahmed@northsouth.edu</a></article>
-   <article class="person"><h3>Yixin Zou</h3><p>Max Planck Institute for Security and Privacy</p><a href="mailto:yixin.zou@mpi-sp.org">yixin.zou@mpi-sp.org</a></article>
-   <article class="person"><h3>Dilrukshi Gamage</h3><p>University of Colombo School of Computing</p><a href="mailto:dgs@ucsc.cmb.ac.lk">dgs@ucsc.cmb.ac.lk</a></article>
-   <article class="person"><h3>Filipo Sharevski</h3><p>DePaul University</p><a href="mailto:fsharevs@depaul.edu">fsharevs@depaul.edu</a></article>
-   <article class="person"><h3>Christian Vogler</h3><p>Gallaudet University</p><a href="mailto:christian.vogler@gallaudet.edu">christian.vogler@gallaudet.edu</a></article>
-   <article class="person"><h3>Raja Kushalnagar</h3><p>AIASL, Gallaudet University</p><a href="mailto:raja.kushalnagar@gallaudet.edu">raja.kushalnagar@gallaudet.edu</a></article>
-  </div>
- </div>
-</section>
-
-<section class="outcome">
- <div class="wrap outcome-inner">
-  <h2>Make provenance more meaningful, accessible, and accountable.</h2>
-  <p>We aim to synthesize workshop discussions into an accessible summary of insights, challenges, design opportunities, and future research directions—and to build connections for continued collaboration.</p>
- </div>
-</section>
 </main>
+
 <footer>
- <div class="wrap foot">
-  <div><div class="brand">Disclosure <span>for All</span></div><p>Accessible and Culturally Grounded AI Provenance<br>CHI 2027 · Pittsburgh, Pennsylvania</p></div>
-  <div><p>Questions or access requests?</p><a href="mailto:tfs5747@psu.edu">Contact the organizing team</a><p class="small">© 2027 Workshop Organizers</p></div>
- </div>
+  <div class="wrap">
+    <span>Disclosure for All · CHI 2027 Workshop</span>
+    <span class="contact">Contact: <a id="mail" href="mailto:ai.disclosure4all.chi2027@gmail.com">ai.disclosure4all.chi2027@gmail.com</a>
+      <button type="button" id="copy-mail" class="copy">Copy</button>
+      <span id="copy-status" class="copied" aria-live="polite"></span></span>
+  </div>
 </footer>
+<style>
+footer .contact { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--fg); }
+footer .contact a { font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+.copy { font: inherit; font-size: .85rem; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 3px 10px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+.copied { font-size: .85rem; color: var(--muted); }
+</style>
 <script>
-const menu=document.querySelector('.menu');
-const links=document.querySelector('.navlinks');
-menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-
-const crButton=document.getElementById('crToggle');
-const provPanel=document.getElementById('provenancePanel');
-const crHint=document.getElementById('crHint');
-crButton.addEventListener('click',()=>{
-  const isOpen=crButton.getAttribute('aria-expanded')==='true';
-  crButton.setAttribute('aria-expanded',String(!isOpen));
-  provPanel.hidden=isOpen;
-  crHint.textContent=isOpen?'Select CR to reopen provenance details':'Provenance details are open';
-  if(!isOpen) provPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+document.getElementById('copy-mail').addEventListener('click', function () {
+  var addr = 'ai.disclosure4all.chi2027@gmail.com', st = document.getElementById('copy-status');
+  function fallback() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    st.textContent = 'Selected, press Ctrl+C or Cmd+C to copy';
+  }
+  try {
+    navigator.clipboard.writeText(addr).then(function () { st.textContent = 'Copied'; }, fallback);
+  } catch (e) { fallback(); }
 });
-const explanations={
- asset:'<strong>Asset.</strong> This is the Disclosure for All CHI 2027 workshop website. The supplied screenshot shows the landing-page hero, title, color palette, and visual identity.',
- ingredients:'<strong>Ingredients.</strong> The site content was informed by workshop proposal material and details supplied by the organizers. The hero screenshot is a supplied website image; the page also contains a human-readable provenance demonstration. This is a descriptive inventory, not a hash-verified ingredient list.',
- actions:'<strong>Actions.</strong> AI assistance was used to draft and organize website text and help create the page structure, visual styling, and interactive code. Organizers should review and confirm all public-facing content.',
- media:'<strong>Media and interface.</strong> The hero shown here is rendered with HTML and CSS. The site includes a supplied screenshot of its own landing page and an interactive, illustrative provenance demonstration. These interface elements are not a cryptographically signed record.',
- validation:'<strong>Signature and validation.</strong> This website currently presents a human-readable provenance explanation. No cryptographically signed C2PA manifest, signing certificate, or validation report is attached. The record therefore cannot be treated as verified Content Credentials.'
-};
-document.querySelectorAll('.prov-list button').forEach(button=>{
- button.addEventListener('click',()=>{
-  document.querySelectorAll('.prov-list li').forEach(li=>li.classList.remove('active'));
-  document.querySelectorAll('.prov-list button').forEach(b=>b.setAttribute('aria-pressed','false'));
-  button.closest('li').classList.add('active');
-  button.setAttribute('aria-pressed','true');
-  document.getElementById('provExplainer').innerHTML=explanations[button.dataset.step];
- });
-});
-
-
-// Provenance access bar: direct actions, no dropdown panel.
-const siteProvButtons=[...document.querySelectorAll('[data-prov-mode]')];
-const provenanceDemo=document.getElementById('provenance-demo');
-const crToggleButton=document.getElementById('crToggle');
-const provLanguageTools=document.getElementById('provLanguageTools');
-const provExplainer=document.getElementById('provExplainer');
-const websiteProvSpeech="This is the provenance example for the Disclosure for All workshop website. The site was informed by workshop materials and organizer-provided information. AI assistance supported writing, page design, and code. The organizer supplied the portrait used in the guide. This page presents a human-readable explanation, not a cryptographically signed C2PA manifest.";
-function stopWebsiteProvSpeech(){if('speechSynthesis' in window) window.speechSynthesis.cancel();}
-function goToWebsiteProvenance(mode){
- stopWebsiteProvSpeech();
- siteProvButtons.forEach(btn=>btn.setAttribute('aria-current',String(btn.dataset.provMode===mode)));
- provenanceDemo.scrollIntoView({behavior:'smooth',block:'start'});
- if(mode==='see'){
-  provLanguageTools.hidden=true;
-  window.setTimeout(()=>crToggleButton.focus({preventScroll:true}),450);
- }
- if(mode==='hear'){
-  provLanguageTools.hidden=true;
-  if('speechSynthesis' in window){
-   const utterance=new SpeechSynthesisUtterance(websiteProvSpeech);
-   utterance.lang='en-US';window.speechSynthesis.speak(utterance);
-  }else{provExplainer.textContent=websiteProvSpeech+' Audio playback is not supported in this browser.';}
- }
- if(mode==='feel){
-  provLanguageTools.hidden=true;
-  window.setTimeout(()=>crToggleButton.focus({preventScroll:true}),450);
-  if(navigator.vibrate) navigator.vibrate([35,45,35]);
-  document.getElementById('crHint').textContent='Use the CR control and the timeline buttons to explore each provenance stage.';
- }
- if(mode==='language'){
-  provLanguageTools.hidden=false;
-  provLanguageTools.scrollIntoView({behavior:'smooth',block:'nearest'});
-  window.setTimeout(()=>provLanguageTools.querySelector('button').focus({preventScroll:true}),450);
- }
-}
-siteProvButtons.forEach(btn=>btn.addEventListener('click',()=>goToWebsiteProvenance(btn.dataset.provMode)));
-
-const websiteProvTranslations={
- en:'This website was developed from workshop materials and information supplied by the organizers. AI assistance supported writing, page design, and code. The organizer supplied the portrait used in the guide. This is a human-readable disclosure, not a signed C2PA credential.',
- es:'Este sitio web se desarrolló a partir de materiales del taller e información proporcionada por sus organizadores. La inteligencia artificial ayudó con la redacción, el diseño de la página y el código. La persona organizadora proporcionó el retrato utilizado en la guía. Esta es una declaración informativa, no una credencial C2PA firmada.',
- bn:'এই ওয়েবসাইটটি কর্মশালার উপকরণ এবং আয়োজকদের দেওয়া তথ্যের ভিত্তিতে তৈরি করা হয়েছে। AI লেখালেখি, পৃষ্ঠার নকশা এবং কোড তৈরিতে সহায়তা করেছে। গাইডে ব্যবহৃত প্রতিকৃতিটি আয়োজক সরবরাহ করেছেন। এটি মানুষের পড়ার উপযোগী তথ্য-ঘোষণা, স্বাক্ষরিত C2PA ক্রেডেনশিয়াল নয়।'
-};
-document.querySelectorAll('[data-prov-language]').forEach(button=>{
- button.addEventListener('click',()=>{
-  const lang=button.dataset.provLanguage;
-  document.querySelectorAll('[data-prov-language]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  provExplainer.textContent=websiteProvTranslations[lang];
-  provExplainer.lang=lang;
- });
-});
-
-// First-visit organizer guide. The avatar uses gentle interface motion, not generated lip-sync.
-
-const provenanceStates={
- valid:{mark:'✓',title:'Valid · Signed and intact',text:'A credential is present and its signature validates. The record reports a known signer and a documented edit history. This supports an account of origin and changes; it does not prove that the content itself is true.',color:'#24734d'},
- partial:{mark:'◐',title:'Partial · Some history unavailable',text:'A credential is present, but part of the history is unavailable—for example, after a file was re-encoded or an ingredient manifest was lost. Explain what is known and what is missing; do not imply that the content is necessarily false.',color:'#b77716'},
- missing:{mark:'○',title:'Missing · No credentials found',text:'No credentials were found. Metadata may have been stripped during sharing, or the creator may never have attached credentials. Absence is not evidence that the content is fake.',color:'#687482'},
- conflicting:{mark:'≠',title:'Conflicting · Signals disagree',text:'Different signals tell different stories—for example, a signed capture claim alongside a detector that flags possible AI generation. Show the disagreement and uncertainty rather than silently choosing one signal.',color:'#bd4c3b'}
-};
-document.querySelectorAll('[data-state]').forEach(button=>{
- button.addEventListener('click',()=>{
-  const state=provenanceStates[button.dataset.state];
-  document.querySelectorAll('[data-state]').forEach(b=>{b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));});
-  document.getElementById('stateReadoutMark').textContent=state.mark;
-  document.getElementById('stateReadoutTitle').textContent=state.title;
-  document.getElementById('stateReadoutText').textContent=state.text;
-  document.getElementById('stateReadout').style.borderLeftColor=state.color;
- });
-});
-const pipelineCopy=[
- 'Create · A photo, video, audio clip, or AI-generated asset comes into being. What should be recorded at the moment of creation?',
- 'Attest · A creator, device, platform, or tool may attach provenance information. Who is making the claim, and how is that claim validated?',
- 'Distribute · Content moves across platforms, messaging apps, and devices. What happens when metadata is stripped, files are edited, or credentials are lost?',
- 'Surface · A provenance cue reaches a person—or remains hidden. Where should it appear, and how can people discover it without being overwhelmed?',
- 'Interpret · People make sense of the cue through their own language, culture, experience, and access needs. What does the signal actually communicate to them?',
- 'Act · People decide whether to share, verify, report, question, or ignore the content. What information supports a useful and appropriately calibrated next step?'
-];
-document.querySelectorAll('[data-pipeline]').forEach(button=>{
- button.addEventListener('click',()=>{
-  document.querySelectorAll('[data-pipeline]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
-  document.getElementById('pipelineNote').textContent=pipelineCopy[Number(button.dataset.pipeline)];
- });
-});
-
 </script>
-</body>
-</html>
+
+</body></html>
